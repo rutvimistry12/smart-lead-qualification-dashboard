@@ -6,7 +6,7 @@ const API_BASE_URL = (
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 10000,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -26,7 +26,7 @@ export function extractApiError(error, fallbackMessage = 'Unable to reach the ba
     }
   }
   if (error.code === 'ECONNABORTED') {
-    return 'Request timed out. Please verify the backend server is running.';
+    return 'Request timed out (free-tier backend may be waking up). Please try again in a few seconds.';
   }
   if (error.request && !error.response) {
     return `Cannot connect to the API server (${API_BASE_URL}). Please verify the backend service is running.`;
